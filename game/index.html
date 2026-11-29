@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>积木工坊 · 物理沙盒</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1420; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif; color: #eef1f5; }
+  #app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+  header {
+    flex: 0 0 54px; display: flex; align-items: center; gap: 18px;
+    padding: 0 16px; background: #1c2534; border-bottom: 2px solid #33405a;
+  }
+  header h1 { margin: 0; font-size: 24px; letter-spacing: 2px; color: #f2c94c; white-space: nowrap; }
+  header h1 small { font-size: 13px; color: #9aa7bd; letter-spacing: 1px; margin-left: 8px; }
+  #tabs { display: flex; gap: 8px; flex: 1; justify-content: center; }
+  #tabs button, #actions button {
+    font-family: inherit; cursor: pointer; border: 2px solid #33405a;
+    background: #252b38; color: #eef1f5; border-radius: 10px;
+  }
+  #tabs button { font-size: 16px; padding: 8px 18px; }
+  #tabs button.active { background: #f2c94c; color: #1c2534; border-color: #f2c94c; font-weight: bold; }
+  #actions { display: flex; gap: 8px; }
+  #actions button { font-size: 15px; padding: 8px 14px; }
+  #primaryBtn { background: #2f7bff; border-color: #2f7bff; font-weight: bold; }
+  #primaryBtn.go { background: #22c55e; border-color: #22c55e; }
+  #goalbar {
+    flex: 0 0 30px; display: flex; align-items: center; gap: 16px;
+    padding: 0 16px; background: #141b28; font-size: 15px; color: #c6d0e0;
+    border-bottom: 1px solid #232c3d;
+  }
+  #goalbar b { color: #f2c94c; }
+  #statusText { margin-left: auto; color: #9aa7bd; }
+  #statusText.win { color: #4ade80; font-weight: bold; }
+  #statusText.lose { color: #f87171; font-weight: bold; }
+  #stage { flex: 1 1 auto; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #toolbar {
+    flex: 0 0 84px; display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px; background: #1c2534; border-top: 2px solid #33405a;
+  }
+  #toolbar .hint { font-size: 13px; color: #9aa7bd; line-height: 1.5; margin-right: 4px; }
+  .part {
+    font-family: inherit; cursor: pointer; border: 2px solid #33405a;
+    background: #252b38; color: #eef1f5; border-radius: 10px;
+    width: 132px; height: 68px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px; padding: 4px 2px;
+  }
+  .part svg { width: 34px; height: 22px; }
+  .part .name { font-size: 15px; line-height: 1; }
+  .part .key { font-size: 11px; color: #9aa7bd; line-height: 1; }
+  .part.active { border-color: #f2c94c; background: #3a3220; box-shadow: 0 0 0 1px #f2c94c; }
+  .part.danger.active { border-color: #f87171; background: #3d2222; box-shadow: 0 0 0 1px #f87171; }
+  /* Read aloud, never shown. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>积木工坊<small>物理沙盒</small></h1>
+    <nav id="tabs" aria-label="玩法"></nav>
+    <div id="actions">
+      <button id="primaryBtn" type="button">测试</button>
+      <button id="pauseBtn" type="button">暂停</button>
+      <button id="clearBtn" type="button">清空</button>
+    </div>
+  </header>
+  <div id="goalbar"><span id="goalText"></span><span id="statusText"></span></div>
+  <div id="stage"><canvas id="game" aria-label="积木工坊：用木块、木板、铁块、圆球、轮子和绳索搭建，测试你的结构"></canvas></div>
+  <footer id="toolbar" aria-label="零件">
+    <span class="hint">点零件<br>再点画布</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
